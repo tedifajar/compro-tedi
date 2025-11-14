@@ -15,6 +15,7 @@
                 <thead>
                     <tr>
                         <th>No</th>
+                        <th>Photo</th>
                         <th>Category</th>
                         <th>Title</th>
                         <th>Content</th>
@@ -25,11 +26,14 @@
                 <tbody>
                     @foreach ($datas as $key => $data)
                         <tr>
-                            <th>{{ $key + 1 }}</th>
-                            <th>{{ $data->category->name }}</th>
-                            <th>{{ $data->title }}</th>
-                            <th>{{ $data->content }}</th>
-                            <th>
+                            <td>{{ $key + 1 }}</td>
+                            <td>
+                                <img src="{{ asset('storage/' . $data->photo ) }}" alt="" width="100">
+                            </td>
+                            <td>{{ $data->category->name }}</td>
+                            <td>{{ $data->title }}</td>
+                            <td>{{ $data->content }}</td>
+                            <td>
                                 {{-- Tombol edit --}}
                                 <a href="{{ route('blog.edit',$data->id) }}"
                                     class="btn btn-sm btn-success btn-icon">
@@ -44,7 +48,7 @@
                                         <span class="tf-icons bx bx-trash bx-22px"></span>
                                     </button>
                                 </form>
-                            </th>
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>
